@@ -14,13 +14,18 @@
 
 * { box-sizing: border-box; }
 
-html, body {
-  height: 100%;
+html {
+  /* Sin rebote de scroll: evita que la barra del navegador aparezca/desaparezca */
+  overscroll-behavior-y: none;
 }
 
 body {
   margin: 0;
+  /* svh = viewport mas pequeno (con barra del navegador visible):
+     el contenido siempre entra y no se genera scroll en movil */
   min-height: 100vh;
+  min-height: 100svh;
+  overscroll-behavior-y: none;
   display: flex;
   flex-direction: column;
   font-family: var(--fe-sans);
@@ -29,10 +34,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Fondo fijo con la foto de la maqueta + velo verde para legibilidad */
+/* Fondo fijo con la foto de la maqueta + velo oscuro para legibilidad.
+   Se fija a 100lvh (viewport mas grande) para que la imagen NO cambie de
+   altura cuando la barra de direcciones del movil se oculta o reaparece. */
 .fe-fondo {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   background-image: url('../img/fondo_encuentros_web.jpg');
   background-size: cover;
   background-position: center center;
@@ -177,7 +188,24 @@ body {
 @media (max-width: 767px) {
   .fe-main { padding: 48px 20px 32px; }
   .fe-logo { max-width: 100%; margin-bottom: 34px; }
-  @media (max-width: 400px) {
+  .fe-lema { font-size: 17px; margin-bottom: 30px; }
+  .fe-correo { font-size: 16px; }
+  .fe-redes a { width: 42px; height: 42px; font-size: 16px; }
+}
+
+@media (max-width: 400px) {
   .fe-lema { font-size: 16px; }
   .fe-correo { font-size: 14px; }
+}
+
+/* Pantallas bajas (moviles pequenos, horizontal): compacta los espacios
+   para que todo entre sin scroll */
+@media (max-height: 640px) {
+  .fe-main { padding: 28px 20px 18px; }
+  .fe-logo { margin-bottom: 22px; }
+  .fe-lema { margin-bottom: 20px; }
+  .fe-separador { margin-bottom: 20px; }
+  .fe-contacto { margin-bottom: 20px; }
+  .fe-redes a { width: 40px; height: 40px; font-size: 15px; }
+  .fe-pie { padding-bottom: 18px; font-size: 12px; }
 }
