@@ -104,11 +104,11 @@ body {
 .fe-lema {
   font-family: var(--fe-sans);
   font-weight: 300;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--fe-hueso);
   margin: 0 auto 38px;
-  max-width: 560px;
+  max-width: 620px;
 }
 
 .fe-separador {
